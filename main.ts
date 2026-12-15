@@ -1,3 +1,9 @@
+// Grimoire Twins — a spot-the-difference entry for make.fun
+// best-spot-the-difference-game-20261215-0400. Two near-identical pictures of
+// original anime magic knights and their floating grimoires; one picture is
+// lying. Five scenes, seven differences each, gold markers on both pictures,
+// a big remaining counter, three hearts, hints, streaks and synth sound —
+// all in one offline game/index.html with zero network requests.
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -158,6 +164,12 @@ function dossierRefusals(dir: string, root: 'game' | 'app', caps: DossierCaps): 
     }
   }
   return found;
+}
+
+const entryName = 'Grimoire Twins';
+const entryScenes = ['Castle Dawn', 'Grimoire Library', 'Sky Garden', 'Sky Ship', 'Throne of Night'];
+if (process.exitCode !== 1) {
+  console.log(`${entryName}: handed in ${entryScenes.length} scenes (${entryScenes.join(', ')})`);
 }
 
 /** What main.ts prints on stderr when buildDossier refuses: every refusal dossierRefusals finds, then buildDossier's own words. */
